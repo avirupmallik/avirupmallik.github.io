@@ -1,0 +1,122 @@
+<!--
+Simple GitHub Pages template (index.html)
+Instructions (step-by-step):
+1. Create a public repository on GitHub named exactly: <your-username>.github.io
+   Example: if your username is 'avimallik', the repo name must be avimallik.github.io
+2. Clone the repo locally:
+   git clone https://github.com/<your-username>/<your-username>.github.io.git
+3. Copy this file (index.html) into the repo folder. You may also add assets/ and other files.
+4. Commit and push:
+   git add .
+   git commit -m "Initial GitHub Pages site"
+   git push origin main
+5. Visit: https://<your-username>.github.io  (may take a minute to become live)
+
+Notes:
+- This is a single-file static site (HTML + embedded CSS). You can expand it with CSS files, images, or a static site generator (Jekyll, Hugo).
+- To use a custom domain, add a file named CNAME with your domain and configure DNS.
+
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{YOUR NAME}} — Portfolio</title>
+  <meta name="description" content="Personal site / portfolio" />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--text:#e6eef8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:linear-gradient(180deg,var(--bg),#071023);color:var(--text);line-height:1.5}
+    .container{max-width:980px;margin:48px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:28px;margin-top:36px}
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:8px}
+    .cta{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#002; font-weight:600;text-decoration:none}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .skill{background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+    /* Responsive */
+    @media (max-width:880px){.hero{grid-template-columns:1fr}nav{display:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">HM</div>
+        <div>
+          <div style="font-weight:700">{{YOUR NAME}}</div>
+          <div style="font-size:13px;color:var(--muted)">Frontend • Backend • Projects</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Hi — I'm {{YOUR NAME}}</h1>
+        <p class="lead">I build web apps, APIs and tools. This is a simple GitHub Pages template to showcase projects and contact info.</p>
+        <a class="cta" href="#projects">See projects</a>
+
+        <div class="skills" aria-hidden>
+          <span class="skill">Java</span>
+          <span class="skill">Spring Boot</span>
+          <span class="skill">React</span>
+          <span class="skill">Docker</span>
+        </div>
+
+        <div id="projects" style="margin-top:18px">
+          <h3 style="margin:0 0 8px 0">Highlighted projects</h3>
+          <div class="projects">
+            <div class="card" style="padding:12px">
+              <strong>Project A</strong>
+              <div style="color:var(--muted);font-size:13px;margin-top:6px">Short description of project A with link to repo.</div>
+            </div>
+            <div class="card" style="padding:12px">
+              <strong>Project B</strong>
+              <div style="color:var(--muted);font-size:13px;margin-top:6px">Short description of project B with demo link.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Contact</h3>
+        <p style="color:var(--muted);margin-top:6px">Email: <a href="mailto:you@example.com" style="color:var(--text)">you@example.com</a></p>
+        <p style="color:var(--muted)">Location: City, Country</p>
+        <div style="height:10px"></div>
+        <h4 style="margin:0 0 8px 0">Follow</h4>
+        <div style="display:flex;gap:8px">
+          <a href="#" style="color:var(--muted);text-decoration:none">GitHub</a>
+          <a href="#" style="color:var(--muted);text-decoration:none">LinkedIn</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" style="margin-top:28px" class="card">
+      <h3>About</h3>
+      <p style="color:var(--muted)">Short paragraph about you. Replace this text with your bio, experience, and what you build.</p>
+    </section>
+
+    <footer>
+      © <span id="year"></span> {{YOUR NAME}} — Built with ❤️ • Hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
